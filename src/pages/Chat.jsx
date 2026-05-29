@@ -53,10 +53,26 @@ const happyMoodWords = [
 ]
 
 // ---- helpers ----
+function isValidMessage(m) {
+  return (
+    m &&
+    m.role &&
+    typeof m.content === 'string' &&
+    m.content.trim().length > 0
+  )
+}
+
+function filterValidMessages(messages) {
+  return messages.filter(isValidMessage)
+}
+
 function loadMessages() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) return JSON.parse(raw)
+    if (raw) {
+      const parsed = JSON.parse(raw)
+      if (Array.isArray(parsed)) return filterValidMessages(parsed)
+    }
   } catch { /* corrupted */ }
   return []
 }
@@ -74,7 +90,8 @@ function isConsecutiveLow(messages, n = 2) {
 }
 
 function buildApiMessages(messages, gentleMode) {
-  const history = messages.slice(-MAX_HISTORY)
+  const valid = filterValidMessages(messages)
+  const history = valid.slice(-MAX_HISTORY)
   if (gentleMode) return [SYSTEM_PROMPT, GENTLE_EXTRA, ...history]
   return [SYSTEM_PROMPT, ...history]
 }
@@ -93,8 +110,15 @@ function Chat() {
   }, [messages])
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-MAX_HISTORY)))
+    const valid = filterValidMessages(messages).slice(-MAX_HISTORY)
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(valid))
   }, [messages])
+
+  const handleInputFocus = () => {
+    setTimeout(() => {
+      listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' })
+    }, 150)
+  }
 
   const handleSend = async () => {
     const text = input.trim()
@@ -115,11 +139,18 @@ function Chat() {
 
     try {
       const apiMessages = buildApiMessages(nextMessages, gentleMode)
+      console.log('sending messages:', JSON.stringify(apiMessages, null, 2))
       const reply = await chat(apiMessages)
-      setMessages([...nextMessages, { role: 'assistant', content: reply }])
-      setMood(gentleMode ? 'calm' : 'happy')
-    } catch {
-      setMessages([...nextMessages, { role: 'assistant', content: '…信号不太好，等一下再说吧。' }])
+      if (reply && typeof reply === 'string' && reply.trim()) {
+        setMessages([...nextMessages, { role: 'assistant', content: reply }])
+        setMood(gentleMode ? 'calm' : 'happy')
+      } else {
+        throw new Error(`reply is empty or invalid: ${JSON.stringify(reply)}`)
+      }
+    } catch (e) {
+      console.error(e)
+      console.error('messages at failure:', JSON.stringify(nextMessages, null, 2))
+      setMessages([...nextMessages, { role: 'assistant', content: `[错误] ${e.message}` }])
     } finally {
       setLoading(false)
     }
@@ -173,6 +204,10 @@ function Chat() {
             onKeyDown={handleKeyDown}
             placeholder="输入消息，Enter 发送..."
             disabled={loading}
+            enterKeyHint="send"
+            autoComplete="off"
+            spellCheck={false}
+            onFocus={handleInputFocus}
           />
           <button
             className="chat-send"

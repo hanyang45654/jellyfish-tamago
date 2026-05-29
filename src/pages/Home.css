@@ -34,9 +34,9 @@
 
 @keyframes home-drift {
   0%, 100% { transform: translateX(0); }
-  25%       { transform: translateX(28px); }
-  50%       { transform: translateX(-12px); }
-  75%       { transform: translateX(-22px); }
+  25%       { transform: translateX(24px); }
+  50%       { transform: translateX(-10px); }
+  75%       { transform: translateX(-18px); }
 }
 
 /* click + pop */
@@ -45,8 +45,10 @@
   transition: transform 0.15s ease;
 }
 
-.home-hitbox:hover {
-  transform: scale(1.03);
+@media (hover: hover) {
+  .home-hitbox:hover {
+    transform: scale(1.03);
+  }
 }
 
 .home-hitbox:active {
@@ -96,13 +98,91 @@
   transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.15s ease;
 }
 
-.home-nav a:hover {
-  color: #88b8e0;
-  border-color: rgba(100, 160, 220, 0.4);
-  box-shadow: 0 0 12px rgba(80, 160, 240, 0.12);
-  background: rgba(80, 160, 220, 0.06);
+@media (hover: hover) {
+  .home-nav a:hover {
+    color: #88b8e0;
+    border-color: rgba(100, 160, 220, 0.4);
+    box-shadow: 0 0 12px rgba(80, 160, 240, 0.12);
+    background: rgba(80, 160, 220, 0.06);
+  }
 }
 
 .home-nav a:active {
   transform: scale(0.96);
+}
+
+/* ---- mobile ---- */
+@media (max-width: 640px) {
+  @keyframes home-drift-mobile {
+    0%, 100% { transform: translateX(0); }
+    25%       { transform: translateX(14px); }
+    50%       { transform: translateX(-6px); }
+    75%       { transform: translateX(-10px); }
+  }
+
+  .home-drift {
+    animation-name: home-drift-mobile;
+    animation-duration: 20s;
+  }
+
+  .home-greeting {
+    font-size: 16px;
+  }
+
+  .onboard-line {
+    font-size: 16px;
+  }
+
+  .jellyfish-onboard .jellyfish-img {
+    max-width: 150px;
+  }
+
+  .home-nav {
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    gap: 14px;
+  }
+
+  .home-nav a {
+    font-size: 14px;
+    padding: 10px 22px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* ---- tiny phones ---- */
+@media (max-width: 380px) {
+  @keyframes home-drift-tiny {
+    0%, 100% { transform: translateX(0); }
+    25%       { transform: translateX(10px); }
+    50%       { transform: translateX(-4px); }
+    75%       { transform: translateX(-7px); }
+  }
+
+  .home-drift {
+    animation-name: home-drift-tiny;
+    animation-duration: 22s;
+  }
+
+  .home-greeting {
+    font-size: 15px;
+  }
+
+  .onboard-line {
+    font-size: 15px;
+  }
+
+  .jellyfish-onboard .jellyfish-img {
+    max-width: 130px;
+  }
+
+  .home-nav {
+    gap: 10px;
+  }
+
+  .home-nav a {
+    font-size: 13px;
+    padding: 8px 16px;
+  }
 }

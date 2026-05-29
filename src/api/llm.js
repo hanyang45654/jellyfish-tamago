@@ -1,24 +1,36 @@
-const API_KEY = import.meta.env.VITE_DEEPSEEK_API_KEY
-const BASE_URL = 'https://api.deepseek.com/v1'
-
 export async function chat(messages) {
-  const res = await fetch(`${BASE_URL}/chat/completions`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${API_KEY}`,
-    },
-    body: JSON.stringify({
-      model: 'deepseek-chat',
-      messages,
-    }),
-  })
-
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}))
-    throw new Error(err.error?.message || `API error: ${res.status}`)
+  let res
+  try {
+    res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'deepseek-chat', messages }),
+    })
+  } catch (e) {
+    throw new Error(`fetch 失败: ${e.message}`)
   }
 
-  const data = await res.json()
-  return data.choices[0].message.content
+  if (!res.ok) {
+    let body
+    try {
+      body = await res.json()
+    } catch (e) {
+      throw new Error(`HTTP ${res.status} - 无法解析响应 JSON: ${e.message}`)
+    }
+    throw new Error(`HTTP ${res.status}: ${JSON.stringify(body)}`)
+  }
+
+  let data
+  try {
+    data = await res.json()
+  } catch (e) {
+    throw new Error(`JSON 解析失败: ${e.message}`)
+  }
+
+  const content = data.content ?? data.choices?.[0]?.message?.content
+  if (!content || typeof content !== 'string' || !content.trim()) {
+    throw new Error(`AI response content is empty, raw: ${JSON.stringify(data).slice(0, 300)}`)
+  }
+
+  return content
 }

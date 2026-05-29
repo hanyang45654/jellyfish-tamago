@@ -86,3 +86,37 @@
   0%   { opacity: 0; transform: translateX(-50%) translateY(10px); }
   100% { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
+
+/* ---- mobile ---- */
+@media (max-width: 640px) {
+  .jellyfish-img {
+    max-width: 130px;
+  }
+
+  .jellyfish-status {
+    font-size: 11px;
+    padding: 4px 12px;
+    top: -24px;
+  }
+
+  .jellyfish::before {
+    inset: -18px;
+  }
+}
+
+/* ---- small phones ---- */
+@media (max-width: 400px) {
+  .jellyfish-img {
+    max-width: 115px;
+  }
+
+  .jellyfish-status {
+    font-size: 10px;
+    padding: 3px 10px;
+    top: -20px;
+  }
+
+  .jellyfish::before {
+    inset: -14px;
+  }
+}
