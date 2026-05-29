@@ -1,0 +1,108 @@
+/* ---- onboarding ---- */
+.jellyfish-onboard {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 2.4s ease, transform 2.4s ease;
+}
+
+.jellyfish-onboard--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.onboard-text {
+  text-align: center;
+  min-height: 52px;
+}
+
+.onboard-line {
+  margin: 0;
+  font-size: 18px;
+  color: #b0cce8;
+  text-shadow: 0 0 10px rgba(120, 180, 240, 0.25);
+  line-height: 1.8;
+}
+
+.onboard-line--second {
+  animation: text-in 0.6s ease;
+}
+
+/* horizontal drift */
+.home-drift {
+  animation: home-drift 16s ease-in-out infinite;
+}
+
+@keyframes home-drift {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(28px); }
+  50%       { transform: translateX(-12px); }
+  75%       { transform: translateX(-22px); }
+}
+
+/* click + pop */
+.home-hitbox {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.home-hitbox:hover {
+  transform: scale(1.03);
+}
+
+.home-hitbox:active {
+  transform: scale(0.97);
+}
+
+.home-hitbox--pop {
+  animation: jellyfish-pop 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes jellyfish-pop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.home-greeting {
+  font-size: 18px;
+  color: #b0cce8;
+  text-shadow: 0 0 10px rgba(120, 180, 240, 0.35);
+  animation: text-in 0.5s ease;
+}
+
+@keyframes text-in {
+  0%   { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* bottom nav */
+.home-nav {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+}
+
+.home-nav a {
+  text-decoration: none;
+  color: #5580a8;
+  font-size: 14px;
+  padding: 7px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(80, 140, 200, 0.18);
+  letter-spacing: 0.2px;
+  transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.home-nav a:hover {
+  color: #88b8e0;
+  border-color: rgba(100, 160, 220, 0.4);
+  box-shadow: 0 0 12px rgba(80, 160, 240, 0.12);
+  background: rgba(80, 160, 220, 0.06);
+}
+
+.home-nav a:active {
+  transform: scale(0.96);
+}

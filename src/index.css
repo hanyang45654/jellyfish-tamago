@@ -1,0 +1,107 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  color: #d0e4f7;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(30, 100, 200, 0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 20% 70%, rgba(100, 60, 200, 0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 80% 60%, rgba(20, 160, 180, 0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 100% 100% at 50% 100%, #020d1f 0%, #06152e 40%, #0b1f40 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* floating particles glow */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 2px at 15% 20%, rgba(180, 220, 255, 0.5), transparent),
+    radial-gradient(circle 3px at 75% 35%, rgba(160, 200, 255, 0.4), transparent),
+    radial-gradient(circle 1px at 50% 55%, rgba(200, 220, 255, 0.5), transparent),
+    radial-gradient(circle 2px at 85% 75%, rgba(140, 180, 240, 0.4), transparent),
+    radial-gradient(circle 1px at 30% 80%, rgba(180, 210, 255, 0.5), transparent),
+    radial-gradient(circle 2px at 60% 10%, rgba(150, 190, 230, 0.35), transparent);
+  z-index: 0;
+}
+
+/* ---- global scrollbar ---- */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 160, 220, 0.2);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---- Navbar ---- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(100, 160, 220, 0.15);
+  margin-bottom: 28px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 600;
+  color: #b8daf8;
+  text-shadow: 0 0 14px rgba(100, 180, 240, 0.35);
+  letter-spacing: 0.3px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #7da8cc;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.nav-links a:hover {
+  background: rgba(80, 160, 220, 0.12);
+  color: #b8d8f8;
+}
+
+.nav-links a:active {
+  transform: scale(0.96);
+}
+
+.nav-links a.active {
+  background: rgba(60, 140, 220, 0.22);
+  color: #e0f0ff;
+  box-shadow: 0 0 12px rgba(80, 160, 240, 0.25);
+}
